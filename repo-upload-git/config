@@ -1,0 +1,9 @@
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = false
+	worktree = E:/Codex/2026-05-03/1-1-2-2-title-yao
+	logallrefupdates = true
+[init]
+	defaultBranch = main
+
