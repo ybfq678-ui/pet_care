@@ -1,11 +1,10 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import type { ReactNode } from "react";
+import type { KeyboardEvent, ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
 import Hls from "hls.js";
 import { ArrowRight, ExternalLink, Globe, Instagram, Mail, Twitter } from "lucide-react";
 import BorderGlow from "./components/BorderGlow.jsx";
-import PlaceholderMedia from "./components/PlaceholderMedia.jsx";
 import ProfileCard from "./components/ProfileCard.jsx";
 import ReactBitsCircularGallery from "./components/ReactBitsCircularGallery.jsx";
 import { contact, explorationItems, roles, selectedWorks } from "./data/portfolio.js";
@@ -202,7 +201,50 @@ function AboutSection({ onContactClick }: { onContactClick: () => void }) {
 }
 
 function SelectedWorks() {
-  return <section className="snap-section content-section selected-section" id="work"><div className="section-container"><div className="section-header-row"><SectionHeader eyebrow="Selected Work" title={<>Featured <em>projects</em></>} description="从概念、体验路径到视觉落地，一组能代表 YAO 工作方式的项目。" /><button className="view-all-button" type="button">View all work <ArrowRight size={16} aria-hidden="true" /></button></div><div className="bento-grid">{selectedWorks.map((work) => <article className={"work-card " + work.span} key={work.id}><PlaceholderMedia label={work.title} src={work.src} alt={work.title} ratio={work.span === "large" ? "16 / 10" : "4 / 5"} /><div className="halftone" aria-hidden="true" /><div className="work-card-overlay"><p>{work.label}</p><h3>{work.title}</h3><span>View <em>{work.title}</em></span></div></article>)}</div></div></section>;
+  const navigateToProject = (href: string) => { window.location.href = href; };
+  const handleCardKeyDown = (event: KeyboardEvent<HTMLElement>, href: string) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      navigateToProject(href);
+    }
+  };
+
+  return (
+    <section className="snap-section content-section selected-section" id="work">
+      <div className="section-container">
+        <div className="section-header-row">
+          <SectionHeader eyebrow="SELECTED WORK" title="Featured projects" description="从概念、体验路径到视觉落地，一组能代表 YAO 工作方式的项目。" />
+          <a className="view-all-button" href="/works" target="_blank" rel="noreferrer">
+            View all work <ArrowRight size={16} aria-hidden="true" />
+          </a>
+        </div>
+        <div className="selected-projects-grid">
+          {selectedWorks.map((work, index) => (
+            <article
+              className="selected-project-card"
+              key={work.id}
+              role="link"
+              tabIndex={0}
+              aria-label={`查看${work.title}项目详情`}
+              onClick={() => navigateToProject(work.href)}
+              onKeyDown={(event) => handleCardKeyDown(event, work.href)}
+            >
+              <div className="project-grid-texture" aria-hidden="true" />
+              <div className="selected-project-content">
+                {index === 0 ? <p>{work.label}</p> : null}
+                <h3>{work.title}</h3>
+                {work.cta ? (
+                  <a className="selected-project-button" href={work.href} onClick={(event) => event.stopPropagation()}>
+                    {work.cta}
+                  </a>
+                ) : null}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function ExplorationsGallery() {
