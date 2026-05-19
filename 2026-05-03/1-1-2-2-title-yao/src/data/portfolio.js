@@ -9,36 +9,29 @@ export const featuredSlides = Array.from({ length: 6 }, (_, index) => ({
 
 export const selectedWorks = [
   {
-    id: "operation-growth",
+    id: "21day-sport",
     label: "Operation",
-    title: "21 天运动打卡挑战",
-    description: "围绕目标设定、任务反馈、榜单激励与活动传播设计完整增长玩法。",
-    src: "/assets/images/featured-1.jpg",
-    span: "large",
+    title: "21天运动打卡挑战",
+    cta: "View 运动增长系统",
+    href: "/projects/21day-sport",
   },
   {
-    id: "travel-ui",
+    id: "banyou-app",
     label: "UI",
     title: "伴游 App 体验改版",
-    description: "重塑首页路径、订单转化与核心内容卡片，让移动端流程更轻、更清晰。",
-    src: "/assets/images/featured-2.jpg",
-    span: "small",
+    href: "/projects/banyou-app",
   },
   {
     id: "brand-upgrade",
     label: "Brand",
-    title: "勇记打边炉品牌升级",
-    description: "从品牌识别、线上物料到门店传播，统一年轻化视觉语言。",
-    src: "/assets/images/featured-3.jpg",
-    span: "small",
+    title: "品牌视觉升级",
+    href: "/projects/brand-upgrade",
   },
   {
-    id: "aigc-motion",
+    id: "aigc-experiment",
     label: "AIGC",
-    title: "短视频视觉实验",
-    description: "结合 AI 生成、镜头脚本与动态包装，探索低成本内容生产流程。",
-    src: "/assets/images/featured-4.jpg",
-    span: "large",
+    title: "AIGC 影像实验",
+    href: "/projects/aigc-experiment",
   },
 ];
 
